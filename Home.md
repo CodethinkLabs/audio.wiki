@@ -1,0 +1,42 @@
+# Home
+
+## MODdevices and the MOD Duo
+
+* MOD History
+    - Founded 2010; debuted at LAC 2013; crowdfunded 2014; delivered 2016; consolidated 2017; funded 2018
+    - LAC Talk: https://media.ccc.de/v/lac2018-102-mod_building_a_sustainable_linux_audio_based_business
+
+* MOD Duo/MOD Duo X
+    - User guide: https://wiki.moddevices.com/wiki/MOD_Duo_User_Guide
+    - MOD Duo X device announcement: https://www.moddevices.com/blog/mod-duo-x-update
+    - custom linux distribution based on kernel 3.4 with real time patches
+    - some evidence of experimental upstream ("sunxi-linux") kernels at 3.10/3.14
+    - wiki: https://wiki.moddevices.com/wiki/Main_Page
+    - forums: https://forum.moddevices.com
+    - repositories: https://github.com/moddevices
+
+## MOD Duo SOM kit
+
+* Board Bringup
+    - connectors include debug port for monitoring early boot (recommended!)
+    - debug port sends at 115200 baud; minicom should have 8N1 format and hardware control at "off"
+    - can boot from SD card formatted as per http://linux-sunxi.org/Bootable_SD_card
+
+* haoyuelectronics.com Debian desktop images:
+    - available from http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/
+    - includes a suitably-primed SD Card image at http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/MarsBoard_A20_Debian_Wheezy_7.5_Lxde_Desktop_HDMI_720P_SDcard_4G_eMMC_V3.img.7z
+    - runs "Linux version 3.4.90" with live configuration at /proc/kconfig.gz
+    - mounts card's FAT partition at /media/MMCBOOT
+    - has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
+
+
+## Other/Related
+
+* Interesting(?) Links
+    - http://linux-sunxi.org/MarsBoard_A20 and http://linux-sunxi.org/MarsBoard_A20-SOM
+    - http://linux-sunxi.org/Olimex_A20-SOM
+    - http://zynthian.org/ and https://github.com/zynthian
+    - https://www.rebeltech.org/product/owl-pedal/
+
+
+
