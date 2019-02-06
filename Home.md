@@ -9,8 +9,7 @@
 * MOD Duo/MOD Duo X
     - User guide: https://wiki.moddevices.com/wiki/MOD_Duo_User_Guide
     - MOD Duo X device announcement: https://www.moddevices.com/blog/mod-duo-x-update
-    - custom linux distribution based on kernel 3.4 with real time patches
-    - some evidence of experimental upstream ("sunxi-linux") kernels at 3.10/3.14
+    - runs custom linux distribution based on kernel 3.4 with real time patches
     - wiki: https://wiki.moddevices.com/wiki/Main_Page
     - forums: https://forum.moddevices.com
     - repositories: https://github.com/moddevices
@@ -28,6 +27,18 @@
     - runs "Linux version 3.4.90" with live configuration at /proc/kconfig.gz
     - mounts card's FAT partition at /media/MMCBOOT
     - has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
+
+## Marsboard Kernel Build
+
+Upstream kernels for boards with the A20 processor are at https://github.com/linux-sunxi/linux-sunxi. Kernels in the 3.4 series are known to work; experimental forks of v3.10/v3.14 are present.
+
+Build Process for 3.4 series kernel:
+1a. First, find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
+1b. Next, locate the merge commits that immediately follow it and pick the latest (eg. 
+https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
+2. Use the 'sun7i_defconfig' target to initialise .config appropriately;
+3. Build the 'uImage' and 'modules' targets as normal (ie. with ARCH=, CROSS_COMPILE= set; in the above commit O= support is present and working);
+4. Install the uImage binary (and accompanying modules as necessary) alongside a suitably built U-Boot/root filesystem and boot the system.
 
 
 ## Other/Related
