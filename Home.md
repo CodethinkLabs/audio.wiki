@@ -33,12 +33,12 @@
 Upstream kernels for boards with the A20 processor are at https://github.com/linux-sunxi/linux-sunxi. Kernels in the 3.4 series are known to work; experimental forks of v3.10/v3.14 are present.
 
 Build Process for 3.4 series kernel:
-1a. First, find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
-1b. Next, locate the merge commits that immediately follow it and pick the latest (eg. 
-https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
-2. Use the 'sun7i_defconfig' target to initialise .config appropriately;
-3. Build the 'uImage' and 'modules' targets as normal (ie. with ARCH=, CROSS_COMPILE= set; in the above commit O= support is present and working);
-4. Install the uImage binary (and accompanying modules as necessary) alongside a suitably built U-Boot/root filesystem and boot the system.
+
+1. First, find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
+2. Next, locate the merge commits that immediately follow it and pick the latest (eg. https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
+3. Use the 'sun7i_defconfig' target to initialise .config appropriately.
+4. Build the 'uImage' and 'modules' targets as normal (ie. with ARCH=, CROSS_COMPILE= set; in the above commit O= support is present and working).
+5. Install the uImage binary (and accompanying modules as necessary) alongside a suitably built U-Boot/root filesystem and boot the system.
 
 
 ## Other/Related
