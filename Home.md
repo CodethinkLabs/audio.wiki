@@ -30,9 +30,11 @@
 
 ## Marsboard Kernel Build
 
-Upstream kernels for boards with the A20 processor are at https://github.com/linux-sunxi/linux-sunxi. Kernels in the 3.4 series are known to work; experimental forks of v3.10/v3.14 are present.
+Older (3.x) kernels for boards with the A20 processor are available at https://github.com/linux-sunxi/linux-sunxi. Kernels in branches based on the legacy 3.4 series are known to work; experimental ports of this kernel onto v3.10/v3.14 are available in other branches.
 
-Build Process for 3.4 series kernel:
+Mainline support for both kernel and U-Boot is patchy, with a table of supported features at http://linux-sunxi.org/Linux_mainlining_effort. A hand-written device tree file (board level) is necessary for both. U-Boot device tree files can be used verbatim with Linux 4.x, but for reasonable feature support kernels after 5.x are required and identical .dts files can no longer be used.
+
+### Build Process for 3.4 series kernel:
 
 1. First, find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
 2. Next, locate the merge commits that immediately follow it and pick the latest (eg. https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
