@@ -14,29 +14,49 @@
     - forums: https://forum.moddevices.com
     - repositories: https://github.com/moddevices
 
+
 ## MOD Duo SOM kit
 
-* Board Bringup
-    - connectors include debug port for monitoring early boot (recommended!)
-    - debug port sends at 115200 baud; minicom should have 8N1 format and hardware control at "off"
-    - can boot from SD card formatted as per http://linux-sunxi.org/Bootable_SD_card
+This board is a Marsboard from Haoyu Electronics.
 
-* haoyuelectronics.com Debian desktop images:
-    - available from http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/
-    - includes a suitably-primed SD Card image at http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/MarsBoard_A20_Debian_Wheezy_7.5_Lxde_Desktop_HDMI_720P_SDcard_4G_eMMC_V3.img.7z
-    - runs "Linux version 3.4.90" with live configuration at /proc/kconfig.gz
-    - mounts card's FAT partition at /media/MMCBOOT
-    - has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
+Board Bringup:
 
-## Marsboard Kernel Build
+- connectors include debug port for monitoring early boot (recommended!)
+- debug port sends at 115200 baud; minicom should have 8N1 format and hardware control at "off"
+- can boot from SD card formatted as per http://linux-sunxi.org/Bootable_SD_card
+
+Debian desktop images - haoyuelectronics.com:
+
+- available from http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/
+- includes a suitably-primed SD Card image at http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/MarsBoard_A20_Debian_Wheezy_7.5_Lxde_Desktop_HDMI_720P_SDcard_4G_eMMC_V3.img.7z
+- runs "Linux version 3.4.90" with live configuration at /proc/kconfig.gz
+- mounts card's FAT partition at /media/MMCBOOT
+- has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
+
+
+## U-Boot
+
+Generic A20 support is available in the mainline U-Boot release such that some particular boards work out of the box and others need a board-level device tree configuration file added first.
+
+### Building U-Boot for Haoyu Marsboard A20
+
+- Create suitable defconfig file (`Marsboard_A20_defconfig`)
+- Add (board-level) device tree support (`sun7i-a20-marsboard.dts`)
+- Build as appropriate (eg. with `CROSS_COMPILE=arm-linux-gnueabihf- V=1`)
+- Blank space after partition table on target device (`sudo dd if=/dev/zero of=/dev/sdc bs=512 seek=1 count=2047`)
+- Install SPL binary (`sudo dd if=u-boot-sunxi-with-spl.bin of=/dev/sdc bs=1024 seek=8`)
+- Install main binary to sector 0x50 (`sudo dd if=u-boot-dtb.img of=/dev/sdc bs=1024 seek=40 ## +40KiB`)
+
+
+## Linux Kernel
 
 Older (3.x) kernels for boards with the A20 processor are available at https://github.com/linux-sunxi/linux-sunxi. Kernels in branches based on the legacy 3.4 series are known to work; experimental ports of this kernel onto v3.10/v3.14 are available in other branches.
 
 Mainline support for both kernel and U-Boot is patchy, with a table of supported features at http://linux-sunxi.org/Linux_mainlining_effort. A hand-written device tree file (board level) is necessary for both. U-Boot device tree files can be used verbatim with Linux 4.x, but for reasonable feature support kernels after 5.x are required and identical .dts files can no longer be used.
 
-### Build Process for 3.4 series kernel:
+### Building 3.4 series kernel for Haoyu Marsboard A20
 
-1. First, find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
+1. Find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
 2. Next, locate the merge commits that immediately follow it and pick the latest (eg. https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
 3. Use the 'sun7i_defconfig' target to initialise .config appropriately.
 4. Build the 'uImage' and 'modules' targets as normal (ie. with ARCH=, CROSS_COMPILE= set; in the above commit O= support is present and working).
