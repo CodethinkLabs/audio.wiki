@@ -34,7 +34,24 @@ Debian desktop images - haoyuelectronics.com:
 - has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
 
 
-## U-Boot
+## A20 Board Boot ROM (BROM)
+
+The boot ROM on Allwinner boards contains a FEL boot mode which can be used to populate RAM prior to startup instead of using the on-board storage. FEL boot mode can be started manually on boot, and is started automatically if none of the storage devices have bootable media. The manual process requires:
+
+1. Disconnecting the OTG cable to prevent leaking current powering the board
+2. Holding 'ESC' button (in bank opposite 'PWR-ON') and power up
+3. Maintaining the 'ESC' keypress for 2 seconds
+4. Releasing 'ESC' and (re)connecting the OTG cable
+
+A typical FEL mode session might involve:
+
+1. System initialisation (loading and running an SPL image, usually at address 0x2000)
+2. Loading U-Boot (using `sunxi-fel`'s 'spl' command for the initialisation step automatically detects an SPL image with U-Boot attached and acts accordingly; there is a similar 'uboot' command)
+3. Loading a U-Boot boot.scr script (U-Boot 2015.10+) or uEnv environment file (U-Boot v2016.09+), which these U-Boot versions automatically locate
+4. Uploading the kernel and any associated DTB/initramfs file to suitable locations in RAM
+
+
+## U-Boot for A20 Boards
 
 Generic A20 support is available in the mainline U-Boot release such that some particular boards work out of the box and others need a board-level device tree configuration file added first.
 
@@ -48,7 +65,7 @@ Generic A20 support is available in the mainline U-Boot release such that some p
 - Install main binary to sector 0x50 (`sudo dd if=u-boot-dtb.img of=/dev/sdc bs=1024 seek=40 ## +40KiB`)
 
 
-## Linux Kernel
+## Linux Kernel for A20 Boards
 
 Older (3.x) kernels for boards with the A20 processor are available at https://github.com/linux-sunxi/linux-sunxi. Kernels in branches based on the legacy 3.4 series are known to work; experimental ports of this kernel onto v3.10/v3.14 are available in other branches.
 
@@ -56,7 +73,7 @@ Mainline support for both kernel and U-Boot is patchy, with a table of supported
 
 ### Building 3.4 series kernel for Haoyu Marsboard A20
 
-1. Find your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
+1. Find where your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
 2. Next, locate the merge commits that immediately follow it and pick the latest (eg. https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
 3. Use the 'sun7i_defconfig' target to initialise .config appropriately.
 4. Build the 'uImage' and 'modules' targets as normal (ie. with ARCH=, CROSS_COMPILE= set; in the above commit O= support is present and working).
