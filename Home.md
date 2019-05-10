@@ -2,20 +2,24 @@
 
 ## MODdevices and the MOD Duo
 
-* MOD History
-    - Founded 2010; debuted at LAC 2013; crowdfunded 2014; delivered 2016; consolidated 2017; funded 2018
-    - LAC Talk: https://media.ccc.de/v/lac2018-102-mod_building_a_sustainable_linux_audio_based_business
+### MOD History
 
-* MOD Duo/MOD Duo X
-    - User guide: https://wiki.moddevices.com/wiki/MOD_Duo_User_Guide
-    - MOD Duo X device announcement: https://www.moddevices.com/blog/mod-duo-x-update
-    - runs custom linux distribution based on kernel 3.4 with real time patches
-    - wiki: https://wiki.moddevices.com/wiki/Main_Page
-    - forums: https://forum.moddevices.com
-    - repositories: https://github.com/moddevices
+- Founded 2010; debuted at LAC 2013; crowdfunded 2014; delivered 2016; consolidated 2017; funded 2018
+- LAC Talk: https://media.ccc.de/v/lac2018-102-mod_building_a_sustainable_linux_audio_based_business
+
+### MOD Duo/MOD Duo X
+
+- User guide: https://wiki.moddevices.com/wiki/MOD_Duo_User_Guide
+- MOD Duo X device announcement: https://www.moddevices.com/blog/mod-duo-x-update
+- runs custom linux distribution based on kernel 3.4 with real time patches
+- wiki: https://wiki.moddevices.com/wiki/Main_Page
+- forums: https://forum.moddevices.com
+- repositories: https://github.com/moddevices
 
 
-## MOD Duo SOM kit
+## Hardware
+
+### MOD Duo SOM Kit
 
 This board is a Marsboard from Haoyu Electronics.
 
@@ -32,6 +36,18 @@ Debian desktop images - haoyuelectronics.com:
 - runs "Linux version 3.4.90" with live configuration at /proc/kconfig.gz
 - mounts card's FAT partition at /media/MMCBOOT
 - has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
+
+### MOD Duo "Kickstarter Edition - Second Batch"
+
+This device is based on the ITEAD Core AW204x board and a breakout board "ITEAD Core EVB" is available
+
+Links:
+
+- https://www.itead.cc/itead-core-evb.html
+- https://www.itead.cc/wiki/Core_EVB
+- https://www.itead.cc/blog/an-introduction-to-core-evb
+- OS list: https://www.itead.cc/blog/operating-systems-support-a1020-core-list
+- Debian: http://itead.me/ITEADDownload/images/iteados-A20-debian-xfce-2.0.4-2014-05-13.img.bz2
 
 
 ## A20 Board Boot ROM (BROM)
@@ -82,11 +98,12 @@ Mainline support for both kernel and U-Boot is patchy, with a table of supported
 
 ## Other/Related
 
-* Interesting(?) Links
-    - http://linux-sunxi.org/MarsBoard_A20 and http://linux-sunxi.org/MarsBoard_A20-SOM
-    - http://linux-sunxi.org/Olimex_A20-SOM
-    - http://zynthian.org/ and https://github.com/zynthian
-    - https://www.rebeltech.org/product/owl-pedal/
+Related Links
 
+- http://linux-sunxi.org/MarsBoard_A20 and http://linux-sunxi.org/MarsBoard_A20-SOM
+- http://linux-sunxi.org/Olimex_A20-SOM
+- http://zynthian.org/ and https://github.com/zynthian
+- https://www.rebeltech.org/product/owl-pedal/
+- https://blokas.io/modep/
 
 
