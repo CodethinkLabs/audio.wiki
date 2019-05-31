@@ -100,12 +100,13 @@ Mainline support for both kernel and U-Boot is patchy, with a table of supported
 In mainline kernels, the 'sunxi_defconfig' target should create a kernel configuration file sufficient to boot a minimal root filesystem when accompanied by a suitable device tree source file for the board.
 
 The following additional settings are required/advised:
-    - CONFIG_SYSVIPC=y (required by the 'jack' package)
-    - CONFIG_IKCONFIG=y and CONFIG_IKCONFIG_PROC=y
-    - CONFIG_MTD=y and CONFIG_MTD_BLOCK=y
-    - CONFIG_MTD_RAW_NAND=y with CONFIG_MTD_NAND_SUNXI=y
-    - CONFIG_MTD_UBI=y and CONFIG_JFFS2_FS=y
-    - CONFIG_USB_OTG=y
+
+- CONFIG_SYSVIPC=y (required by the 'jack' package)
+- CONFIG_IKCONFIG=y and CONFIG_IKCONFIG_PROC=y
+- CONFIG_MTD=y and CONFIG_MTD_BLOCK=y
+- CONFIG_MTD_RAW_NAND=y with CONFIG_MTD_NAND_SUNXI=y
+- CONFIG_MTD_UBI=y and CONFIG_JFFS2_FS=y
+- CONFIG_USB_OTG=y
 
 
 ## Other/Related
