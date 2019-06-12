@@ -97,7 +97,7 @@ Mainline support for both kernel and U-Boot is patchy, with a table of supported
 
 ### Building Mainline kernel for Haoyu Marsboard A20
 
-In mainline kernels, the 'sunxi_defconfig' target should create a kernel configuration file sufficient to boot a minimal root filesystem when accompanied by a suitable device tree source file for the board.
+In mainline kernels, the 'sunxi_defconfig' target should create a kernel configuration file sufficient to boot a minimal root filesystem when accompanied by a suitable device tree source file for the board. Environment variables for the build should contain "LOADADDR=0x40008000" as well as the usual ARCH and CROSS_COMPILE settings.
 
 The following additional settings are required/advised:
 
@@ -107,6 +107,7 @@ The following additional settings are required/advised:
 - CONFIG_MTD_RAW_NAND=y with CONFIG_MTD_NAND_SUNXI=y
 - CONFIG_MTD_UBI=y and CONFIG_JFFS2_FS=y
 - CONFIG_USB_OTG=y
+- CONFIG_USB_G_SERIAL=y, CONFIG_USB_ETH=y, or USB_CDC_COMPOSITE=y (for USB serial, USB ethernet, or both respectively). These are "optional" elements and as such can be appended to .config to enable them.
 
 
 ## Other/Related
