@@ -19,35 +19,7 @@
 
 ## Hardware
 
-### MOD Duo SOM Kit
-
-This board is a Marsboard from Haoyu Electronics.
-
-Board Bringup:
-
-- connectors include debug port for monitoring early boot (recommended!)
-- debug port sends at 115200 baud; minicom should have 8N1 format and hardware control at "off"
-- can boot from SD card formatted as per http://linux-sunxi.org/Bootable_SD_card
-
-Debian desktop images - haoyuelectronics.com:
-
-- available from http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/
-- includes a suitably-primed SD Card image at http://www.haoyuelectronics.com/service/A10-A20/A20-images/debian/MarsBoard_A20_Debian_Wheezy_7.5_Lxde_Desktop_HDMI_720P_SDcard_4G_eMMC_V3.img.7z
-- runs "Linux version 3.4.90" with live configuration at /proc/kconfig.gz
-- mounts card's FAT partition at /media/MMCBOOT
-- has some video initialisation (desktop works), some sound initialisation ("digital audio playback"/"control"/"timer" present, not working), some network initialisation (untested)
-
-### MOD Duo "Kickstarter Edition - Second Batch"
-
-This device is based on the ITEAD Core AW204x board and a breakout board "ITEAD Core EVB" is available
-
-Links:
-
-- https://www.itead.cc/itead-core-evb.html
-- https://www.itead.cc/wiki/Core_EVB
-- https://www.itead.cc/blog/an-introduction-to-core-evb
-- OS list: https://www.itead.cc/blog/operating-systems-support-a1020-core-list
-- Debian: http://itead.me/ITEADDownload/images/iteados-A20-debian-xfce-2.0.4-2014-05-13.img.bz2
+[Hardware used by the project](Hardware) includes Haoyu Electronics' Marsboard and Itead's AW2041/EVB Core caddy.
 
 
 ## A20 Board Boot ROM (BROM)
