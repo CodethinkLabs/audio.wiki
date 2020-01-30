@@ -6,9 +6,9 @@
 
 The A20 system-on-chip in the above boards is a 32-bit armv7l CPU, and Debian Stretch and Buster userlands (for "armhf") have been created with debootstrap and booted successfully. Relevant information includes:
 
-- About the [A20 Boot ROM](../A20-BROM)
-- [Kernel build notes](../A20-Kernel)
-- [U-Boot build notes](../A20-U-Boot)
+- About the [A20 boot process/ROM](/CodethinkLabs/audio/wiki/A20-BROM)
+- [Kernel build notes](/CodethinkLabs/audio/wiki/A20-Kernel)
+- [U-Boot build notes](/CodethinkLabs/audio/wiki/A20-U-Boot)
 
 
 ## Related Information
@@ -32,10 +32,9 @@ The A20 system-on-chip in the above boards is a 32-bit armv7l CPU, and Debian St
 
 ## Other Links
 
-- http://linux-sunxi.org/MarsBoard_A20 and http://linux-sunxi.org/MarsBoard_A20-SOM
+- Marsboard: [Haoyu page](https://www.hotmcu.com/new-marsboard-a20-dev-board-p-67.html?cPath=34_33&zenid=micvgppot6t9olga2ferhju864) [linux-sunxi wiki](http://linux-sunxi.org/MarsBoard_A20-SOM)
+- Itead AW2041: [Itead page](https://www.itead.cc/itead-core-evb.html) [linux-sunxi wiki](http://linux-sunxi.org/ITEAD_CoreEVB)
 - http://linux-sunxi.org/Olimex_A20-SOM
 - http://zynthian.org/ and https://github.com/zynthian
 - https://www.rebeltech.org/product/owl-pedal/
 - https://blokas.io/modep/
-
-
