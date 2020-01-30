@@ -1,0 +1,27 @@
+## Linux Kernel for A20 Boards
+
+Older (3.x) kernels for boards with the A20 processor are available at https://github.com/linux-sunxi/linux-sunxi. Kernels in branches based on the legacy 3.4 series are known to work; experimental ports of this kernel onto v3.10/v3.14 are available in other branches.
+
+Mainline support for both kernel and U-Boot is patchy, with a table of supported features at http://linux-sunxi.org/Linux_mainlining_effort. A hand-written device tree file (board level) is necessary for both. Depending on kernel and U-Boot versions the same device tree source (.dts) file can be used for both verbatim; if not, small modifications are required (usually to cross-reference node names appropriately).
+
+### Building 3.4 series kernel for Haoyu Marsboard A20
+
+1. Find where your desired kernel version on the sunxi-3.4 branch (eg. https://github.com/linux-sunxi/linux-sunxi/commit/9f089cfb4be) appears;
+2. Next, locate the merge commits that immediately follow it and pick the latest (eg. https://github.com/linux-sunxi/linux-sunxi/commit/0c7986b137a).
+3. Use the 'sun7i_defconfig' target to initialise .config appropriately.
+4. Build the 'uImage' and 'modules' targets as normal (ie. with ARCH=, CROSS_COMPILE= set; in the above commit O= support is present and working).
+5. Install the uImage binary (and accompanying modules as necessary) alongside a suitably built U-Boot/root filesystem and boot the system.
+
+### Building Mainline kernel for Haoyu Marsboard A20
+
+In mainline kernels, the 'sunxi_defconfig' target should create a kernel configuration file sufficient to boot a minimal root filesystem when accompanied by a suitable device tree source file for the board. Environment variables for the build should contain "LOADADDR=0x40008000" as well as the usual ARCH and CROSS_COMPILE settings.
+
+The following additional settings are required/advised:
+
+- CONFIG_SYSVIPC=y (required by the 'jack' package)
+- CONFIG_IKCONFIG=y and CONFIG_IKCONFIG_PROC=y
+- CONFIG_MTD=y and CONFIG_MTD_BLOCK=y
+- CONFIG_MTD_RAW_NAND=y with CONFIG_MTD_NAND_SUNXI=y
+- CONFIG_MTD_UBI=y and CONFIG_JFFS2_FS=y
+- CONFIG_USB_OTG=y
+- CONFIG_USB_G_SERIAL=y, CONFIG_USB_ETH=y, or USB_CDC_COMPOSITE=y (for USB serial, USB ethernet, or both respectively). These are "optional" elements and as such can be appended to .config to enable them.
