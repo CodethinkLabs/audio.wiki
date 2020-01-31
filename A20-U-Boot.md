@@ -25,3 +25,14 @@ We have the following ubifs volumes:
 For booting from an UBI layout such as ours, U-Boot provides an environment variable $ubifs_boot. Due to this not following the $bootcmd_<foo> convention of other variable names, alternative configuration is required. In order to have it load boot.scr from an ubifs volume, we:
 - run `env set distro_bootcmd 'env set bootubipart ubi && env set bootubivol boot && run ubifs_boot'`
 - save the environment (in our "env" partition)
+
+
+## Repository Links
+
+- Upstream: https://github.com/u-boot/u-boot.git
+
+- sunxi-custodian repository: git://git.denx.de/u-boot-sunxi.git
+
+- CodethinkLabs repository: https://gitlab.com/CodethinkLabs/u-boot
+
+     - A20 development branch: ctlabs/wills/v2020.01-rc4+a20_200116b
