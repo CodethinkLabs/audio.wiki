@@ -2,6 +2,9 @@
 
 Hardware used in the project is based around boards with the Allwinner A20 Dual-Core Cortex-A7 ARM CPU.
 
+These boards have caveats related to support for their sound and NAND components, which is outlined further down the page.
+
+
 ## Haoyu Electronics "Marsboard"
 
 Our variant of this board has an A20 CPU (an A10-based version also exists and, confusingly, other boards have been called Marsboard). It is also known as the "MOD Duo SOM kit".
@@ -36,3 +39,16 @@ The Core EVB board has some of its functionality available through 32-pin and 40
 - https://www.itead.cc/blog/an-introduction-to-core-evb
 - http://linux-sunxi.org/Itead_Core_EVB suggests networking is less flaky with a UART0 connection present
 - Downloads: https://www.itead.cc/wiki/Download (OS list: https://www.itead.cc/blog/operating-systems-support-a1020-core-list)
+
+# Hardware Caveats: Sound
+
+The A20 SoC performs sound processing in a single internal unit called "codec" in the datasheet, and having a platform-specific driver in the mainline kernel. Prior to kernel version 5, the mainline kernel's driver is quite limited. Marcus Cooper has been enhancing support for the alternative use case where the I2S GPIO pins are connected to an external DAC, and our [kernel build notes](/CodethinkLabs/audio/wiki/A20-Kernel) page has links to relevant repositories/commits.
+
+# Hardware Caveats: NAND
+
+The standard Marsboard and AW2041 units contain either an 8GiB (Micron MT29F64G08CBABAWP) or 4GiB (Micron MT29F32G08CBACAWP) NAND chip from which the BOOT ROM expects to read data in native MLC mode. If a U-Boot with limited NAND support is booted from NAND, the region it reads must be in MLC mode as well. To support devices of these sizes, [mtd-utils](git://git.infradead.org/mtd-utils.git) should be built appropriately (ie. with CFLAGS='-D_FILE_OFFSET_BITS=64'). Related resources for this:
+
+- Why [MLC NAND is not officially supported](https://lore.kernel.org/patchwork/patch/920344/)
+- An [explanation](http://events.static.linuxfound.org/sites/events/files/slides/ubi-mlc.pdf) of [the challenges](https://elinux.org/images/7/70/NAND_Subsystem.pdf)
+- [Better support is coming?](https://www.youtube.com/watch?v=9j2pOIiJqYw)
+- See also our [kernel build notes](/CodethinkLabs/audio/wiki/A20-Kernel) page for relevant kernel repositories.
