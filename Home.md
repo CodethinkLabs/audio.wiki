@@ -2,9 +2,9 @@
 
 ## Project Hardware
 
-[Hardware used by the project](Hardware) includes Haoyu Electronics' Marsboard and Itead's AW2041/EVB Core caddy.
+[Hardware used by the project](/CodethinkLabs/audio/wiki) includes Haoyu Electronics' Marsboard and Itead's AW2041/EVB Core caddy.
 
-The A20 system-on-chip in the above boards is a 32-bit armv7l CPU, and Debian Stretch and Buster userlands (for "armhf") have been created with debootstrap and booted successfully. Relevant information includes:
+The A20 system-on-chip in the above boards is a 32-bit armv7l CPU, and Debian Stretch and Buster userlands (for "armhf") have been created with debootstrap and booted successfully from SD card. Relevant information includes:
 
 - About the [A20 boot process/ROM](/CodethinkLabs/audio/wiki/A20-BROM)
 - [Kernel build notes](/CodethinkLabs/audio/wiki/A20-Kernel)
@@ -32,8 +32,9 @@ The A20 system-on-chip in the above boards is a 32-bit armv7l CPU, and Debian St
 
 ## Other Links
 
-- Marsboard: [Haoyu page](https://www.hotmcu.com/new-marsboard-a20-dev-board-p-67.html?cPath=34_33&zenid=micvgppot6t9olga2ferhju864) [linux-sunxi wiki](http://linux-sunxi.org/MarsBoard_A20-SOM)
-- Itead AW2041: [Itead page](https://www.itead.cc/itead-core-evb.html) [linux-sunxi wiki](http://linux-sunxi.org/ITEAD_CoreEVB)
+- [A20 datasheet](http://dl.linux-sunxi.org/A20/A20%20User%20Manual%202013-03-22.pdf)
+- Marsboard: [Haoyu page](https://www.hotmcu.com/new-marsboard-a20-dev-board-p-67.html?cPath=34_33&zenid=micvgppot6t9olga2ferhju864) / [linux-sunxi wiki](http://linux-sunxi.org/MarsBoard_A20-SOM)
+- Itead AW2041: [Itead page](https://www.itead.cc/itead-core-evb.html) / [linux-sunxi wiki](http://linux-sunxi.org/ITEAD_CoreEVB)
 - http://linux-sunxi.org/Olimex_A20-SOM
 - http://zynthian.org/ and https://github.com/zynthian
 - https://www.rebeltech.org/product/owl-pedal/
