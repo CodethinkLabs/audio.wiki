@@ -25,3 +25,14 @@ The following additional settings are required/advised:
 - CONFIG_MTD_UBI=y and CONFIG_JFFS2_FS=y
 - CONFIG_USB_OTG=y
 - CONFIG_USB_G_SERIAL=y, CONFIG_USB_ETH=y, or USB_CDC_COMPOSITE=y (for USB serial, USB ethernet, or both respectively). These are "optional" elements and as such can be appended to .config to enable them.
+
+## Repository Links
+
+- Boris Brezillon repository: https://github.com/bbrezillon/linux.git
+
+    - mlc/slc-mode branch: https://github.com/bbrezillon/linux/tree/mlc/slc-mode
+
+- Marcus Cooper repository: https://github.com/codekipper/linux-sunxi.git
+- CodethinkLabs repository: https://gitlab.com/CodethinkLabs/linux-kernel
+
+    - A20 development branch: ctlabs/wills/v5.x-coops+a20_200130a
