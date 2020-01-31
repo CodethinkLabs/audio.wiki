@@ -28,11 +28,15 @@ The following additional settings are required/advised:
 
 ## Repository Links
 
-- Boris Brezillon repository: https://github.com/bbrezillon/linux.git
+- [Boris Brezillon repository](https://github.com/bbrezillon/linux.git)
+    - [mlc/slc-mode branch](https://github.com/bbrezillon/linux/tree/mlc/slc-mode)
 
-    - mlc/slc-mode branch: https://github.com/bbrezillon/linux/tree/mlc/slc-mode
+- [Marcus Cooper repository](https://github.com/codekipper/linux-sunxi.git).
+    Highlights from the "sunxi-wip" branch include the following:
+    - [ASoC: sun4i-i2s: Do not divide clocks when slave](https://github.com/codekipper/linux-sunxi/commit/d5dfa73890d38e2bcb9dafc6c0e18b2561f53bb1)
+    - [ASoC: sun4i-i2s: Move channel select offset](https://github.com/codekipper/linux-sunxi/commit/00d84d43f6c92d23bab2138372416bf3dcad3d84)
+    - [ASoc: sun4i-i2s: Add 20 and 24 bit support](https://github.com/codekipper/linux-sunxi/commit/1a994f1222f064afc5b72ff6ec57169e387f61db)
+    - [ASoC: sun4i-i2s: Add function to sign extend sample](https://github.com/codekipper/linux-sunxi/commit/77653a040585d5fbb834f15d0a367aa94f1ae66a)
 
-- Marcus Cooper repository: https://github.com/codekipper/linux-sunxi.git
-- CodethinkLabs repository: https://gitlab.com/CodethinkLabs/linux-kernel
-
-    - A20 development branch: ctlabs/wills/v5.x-coops+a20_200130a
+- [CodethinkLabs repository](https://gitlab.com/CodethinkLabs/linux-kernel)
+    - [A20 development branch](https://gitlab.com/CodethinkLabs/linux-kernel/tree/wills/v5.x-coops+a20_200130a)
