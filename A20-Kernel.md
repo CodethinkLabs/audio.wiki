@@ -28,11 +28,11 @@ The following additional settings are required/advised:
 
 ## Repository Links
 
-- [Boris Brezillon repository](https://github.com/bbrezillon/linux.git)
+- [Boris Brezillon (upstream) repository](https://github.com/bbrezillon/linux.git)
     - [mlc/slc-mode branch](https://github.com/bbrezillon/linux/tree/mlc/slc-mode)
 
-- [Marcus Cooper repository](https://github.com/codekipper/linux-sunxi.git).
-    Highlights from the "sunxi-wip" branch include the following:
+- [Marcus Cooper (upstream) repository](https://github.com/codekipper/linux-sunxi.git).
+    Relevant commits from the "sunxi-wip" branch include the following:
     - [ASoC: sun4i-i2s: Do not divide clocks when slave](https://github.com/codekipper/linux-sunxi/commit/d5dfa73890d38e2bcb9dafc6c0e18b2561f53bb1)
     - [ASoC: sun4i-i2s: Move channel select offset](https://github.com/codekipper/linux-sunxi/commit/00d84d43f6c92d23bab2138372416bf3dcad3d84)
     - [ASoc: sun4i-i2s: Add 20 and 24 bit support](https://github.com/codekipper/linux-sunxi/commit/1a994f1222f064afc5b72ff6ec57169e387f61db)
